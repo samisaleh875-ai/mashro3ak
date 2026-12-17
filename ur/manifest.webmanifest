@@ -1,0 +1,33 @@
+{
+  "name": "Mashro3ak - a new business idea every day",
+  "short_name": "Mashro3ak",
+  "description": "Mashro3ak: مصر کی مارکیٹ کے لیے 30 مکمل کاروباری آئیڈیاز، تفصیلی لاگت، متوقع ماہانہ آمدنی، پہلے 5 قدم اور کھلے خطرات کے ساتھ۔ ہر روز ایک نیا آئیڈیا اور اپنے حساب کی سہولیات۔",
+  "lang": "ur",
+  "dir": "rtl",
+  "start_url": "/ur/",
+  "scope": "/ur/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f6f2e8",
+  "theme_color": "#0a4f5c",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

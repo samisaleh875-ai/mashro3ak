@@ -1,0 +1,33 @@
+{
+  "name": "Mashro3ak - a new business idea every day",
+  "short_name": "Mashro3ak",
+  "description": "Mashro3ak: 30 ide usaha lengkap untuk pasar Mesir, dengan rincian biaya, perkiraan pendapatan bulanan, 5 langkah pertama, dan risiko yang disampaikan terbuka. Satu ide baru setiap hari plus alat hitung.",
+  "lang": "id",
+  "dir": "ltr",
+  "start_url": "/id/",
+  "scope": "/id/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f6f2e8",
+  "theme_color": "#0a4f5c",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

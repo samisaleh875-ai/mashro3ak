@@ -1,0 +1,33 @@
+{
+  "name": "مشروعك — فكرة مشروع جديدة كل يوم",
+  "short_name": "مشروعك",
+  "description": "30 فكرة مشروع كاملة بالتكلفة وأول الخطوات والمخاطر، مع فكرة جديدة كل يوم وأدوات حساب.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f6f2e8",
+  "theme_color": "#0a4f5c",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

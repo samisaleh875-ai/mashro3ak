@@ -1,0 +1,13 @@
+/* © سامي صالح — الثيمات الأربعة مربوطة بمتغيّرات مشروعك نفسها. */
+:root[data-jqt="bronze"]{--t-accent:#8a5a30;--t-accent2:#a8763f;--navy:#0a4f5c;--navy-2:#0a4f5c;
+  --green:#a9824c;--green-2:#a9824c;--gold:#a9824c;--cream:#f6f2e8;--green-soft:#efe9dc;--gold-soft:#f6f0e4;
+  --line:#e2dccb;--muted:#5f6f67;--ink:#1d2a24}
+:root[data-jqt="gold"]{--t-accent:#7d5430;--t-accent2:#b3893f;--navy:#5b3d1f;--navy-2:#5b3d1f;
+  --green:#b3893f;--green-2:#b3893f;--gold:#b3893f;--cream:#f7f2e6;--green-soft:#f3ead6;--gold-soft:#fbf6e9;
+  --line:#e7dcc2;--muted:#6b5a41;--ink:#2a2214}
+:root[data-jqt="emerald"]{--t-accent:#0b5a46;--t-accent2:#0d6b52;--navy:#073f32;--navy-2:#073f32;
+  --green:#0d6b52;--green-2:#0d6b52;--gold:#0d6b52;--cream:#f2f6f2;--green-soft:#e7efe8;--gold-soft:#eef5f0;
+  --line:#d9e5dc;--muted:#54655c;--ink:#16241e}
+:root[data-jqt="sky"]{--t-accent:#17607e;--t-accent2:#1b6d8c;--navy:#0f4a63;--navy-2:#0f4a63;
+  --green:#1b6d8c;--green-2:#1b6d8c;--gold:#1b6d8c;--cream:#e6f4fd;--green-soft:#d8ecf7;--gold-soft:#f0f8fd;
+  --line:#cfe3ec;--muted:#4a6070;--ink:#16242c}

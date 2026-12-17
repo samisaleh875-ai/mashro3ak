@@ -1,0 +1,33 @@
+{
+  "name": "Mashro3ak - a new business idea every day",
+  "short_name": "Mashro3ak",
+  "description": "Mashro3ak: 30 vollständige Geschäftsideen für den ägyptischen Markt, mit aufgeschlüsselten Kosten, erwarteten Monatseinnahmen, den ersten 5 Schritten und ehrlich benannten Risiken. Jeden Tag eine neue Idee und Werkzeuge für deine eigenen Zahlen.",
+  "lang": "de",
+  "dir": "ltr",
+  "start_url": "/de/",
+  "scope": "/de/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f6f2e8",
+  "theme_color": "#0a4f5c",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
