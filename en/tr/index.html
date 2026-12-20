@@ -1930,7 +1930,7 @@ button{
 <link rel="alternate" hreflang="id" href="id/index.html">
 <link rel="alternate" hreflang="ru" href="ru/index.html">
 <link rel="alternate" hreflang="x-default" href="index.html">
-<script defer src="sami-a11y.js?v=2.2"></script>
+<script defer src="sami-a11y.js?v=2.3"></script>
 <link rel="stylesheet" href="jq-brand.css">
 <style id="sami-bar-space">@media (max-width:700px){form:has(#search){margin-top:4.5rem!important}}</style><link rel="stylesheet" href="/sami-themes.css">
 <link rel="stylesheet" href="/sami-icons.css">
