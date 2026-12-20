@@ -3,7 +3,7 @@
   if (window.__samiNav) return; window.__samiNav = 1;
   var me = document.currentScript || document.querySelector('script[src*="sami-nav.js"]');
   var BG = (me && me.getAttribute('data-bg')) || '#fffdf8';
-  var FG = (me && me.getAttribute('data-fg')) || '#1d2a24';
+  var FG = (me && me.getAttribute('data-fg')) || '#1f2a33';
   var BD = (me && me.getAttribute('data-bd')) || 'rgba(0,0,0,.16)';
   var BT = (me && me.getAttribute('data-btn')) || '#ffffff';
   var L = {
@@ -35,9 +35,9 @@
     + 'border-radius:12px;border:1px solid ' + BD + ';background:' + BT + ';color:' + FG + ';cursor:pointer;padding:0}'
     + '.saminav button:disabled{opacity:.38;cursor:default}'
     + '.saminav svg{width:20px;height:20px}'
-    + '@media print{.saminav{display:none}}'
-    + 'body{padding-bottom:88px}'
-    + 'body.has-dock.dock-min{padding-bottom:88px!important}';
+    + '.saminav.hide{opacity:0!important;pointer-events:none!important;transform:translateY(140%)}'
+    + '.saminav{transition:opacity .22s ease,transform .22s ease}'
+    + '@media print{.saminav{display:none}}';
   function build() {
     if (document.querySelector('.saminav')) return;
     var st = document.createElement('style');
@@ -54,6 +54,25 @@
       '<button type="button" class="nb-up" aria-label="' + t[2] + '" title="' + t[2] + '">' + I.up + '</button>' +
       '<button type="button" class="nb-down" aria-label="' + t[3] + '" title="' + t[3] + '">' + I.down + '</button>';
     document.body.appendChild(box);
+
+    /* مش تغطّي مشغّل الفيديو: الشريط يختفي طول ما فيديو شغّال */
+    function vhide(on){ if(on) box.classList.add('hide'); else box.classList.remove('hide'); }
+    document.addEventListener('play', function(e){ if(e.target && e.target.tagName === 'VIDEO') vhide(true); }, true);
+    document.addEventListener('pause', function(e){ if(e.target && e.target.tagName === 'VIDEO') vhide(false); }, true);
+    document.addEventListener('ended', function(e){ if(e.target && e.target.tagName === 'VIDEO') vhide(false); }, true);
+
+    /* وكمان: ما يبقاش عايم فوق مشغّل فيديو ظاهر على الشاشة */
+    try {
+      if ('IntersectionObserver' in window) {
+        var visible = new Set();
+        var io = new IntersectionObserver(function(entries){
+          entries.forEach(function(en){ if(en.isIntersecting) visible.add(en.target); else visible.delete(en.target); });
+          vhide(visible.size > 0);
+        }, {threshold: 0.15});
+        function watch(){ [].forEach.call(document.querySelectorAll('video'), function(v){ io.observe(v); }); }
+        watch(); setTimeout(watch, 1200); setTimeout(watch, 3000);
+      }
+    } catch (e) {}
     var bBack = box.querySelector('.nb-back'), bFwd = box.querySelector('.nb-fwd'),
         bUp = box.querySelector('.nb-up'), bDown = box.querySelector('.nb-down'), wentBack = false;
     function refresh() {
