@@ -1,0 +1,65 @@
+/* ===== هوية «جنة القرءان» اللونية — متغيّرات موحّدة لكل المواقع =====
+   نسخة ١٣ ديسمبر ٢٠٢٦ — اللوحة الأساس اللي جنة القرءان بتعرضها فعلاً
+   (كريمي #f6f2e8 + فيروزي #0e7490 + ذهبي #8a6a3a).
+   استبدل ملف jq-brand.css الموجود على الموقع بالملف ده بالحرف، وأعد النشر.
+   ===== */
+:root{
+  --jq-bg1:#f6f2e8; --jq-bg2:#efe9dc;
+  --jq-card:#fffdf8; --jq-soft:#fbf7ee; --jq-line:#e2dccb;
+  --jq-ink:#1d2a24; --jq-muted:#5f6f67;
+  --jq-primary:#0e7490; --jq-primary2:#1595a8; --jq-primaryD:#0a4f5c;
+  --jq-gold:#8a6a3a; --jq-on:#ffffff;
+  --jq-teal:#0e7490; --jq-tealD:#0a4f5c;
+  /* الهيدر: تدرّج فيروزي بنص أبيض — آمن على كل المواقع اللي نص هيدرها أبيض.
+     لو حابب هيدر كريمي زي جنة القرءان بالحرف، خليه:
+     linear-gradient(180deg,#f6f2e8 0%,#f6f2e8 100%)  — بس ساعتها لازم تغيّر لون نص الهيدر
+     والعناصر اللي جوّه لـ#1d2a24 وإلا هتختفي. */
+  --jq-head:linear-gradient(165deg,#0a4f5c 0%,#0e7490 60%,#1595a8 130%);
+}
+::selection{background:#0e7490;color:#fff}
+:focus-visible{outline:3px solid var(--jq-gold);outline-offset:2px}
+
+/* ===== لوحة جنة القرءان ===== */
+:root:root{
+ --bg:#f6f2e8; --cream:#fbf7ee; --card:#fffdf8; --ink:#1d2a24; --muted:#5f6f67; --mut:#5f6f67;
+ --line:#e2dccb; --gold:#8a6a3a; --gold-soft:#f6efdf; --accent:#8a6a3a;
+ --green:#0e7490; --green-2:#0e7490; --green-soft:#e6f0f3; --navy:#0e7490; --navy-2:#0e7490;
+}
+body{background:#f6f2e8;color:#1d2a24}
+
+/* ===== إتاحة: حد أدنى لحجم النص (طلب سامي — ١٤ ديسمبر ٢٠٢٦) ===== */
+body{font-size:16px}
+p,li,td,th,dd,dt,blockquote,label,input,select,textarea,button,small,.muted,.note,.meta{font-size:max(16px,1em)}
+h1{font-size:max(28px,1.7em)}
+h2{font-size:max(23px,1.45em)}
+h3{font-size:max(20px,1.2em)}
+p,li,blockquote{line-height:1.8}
+
+/* ===== SAMI-A11Y: حد أدنى لحجم الخط 16px (١٥ ديسمبر ٢٠٢٦) ===== */
+[class*="text-[11px]"],[class*="text-[12px]"],[class*="text-[13px]"],[class*="text-[14px]"],[class*="text-[15px]"],.moneyamt,.mk30-cost{font-size:16px!important;line-height:1.7!important}
+span:not([class*="text-["]),b:not([class*="text-["]),em:not([class*="text-["]),small,time,cite,summary,figcaption,label,button,a:not([class*="text-["]){font-size:max(16px,1em)!important}
+.mk30-exsum,.mk30-kicker,.mk30-sub,.mk30-note,.mk30-hint,.mk30-msg,.mk30-warn,.mk30-day,.mk30-line,.mk30-ext,.xs-kicker,i{font-size:max(16px,1em)!important;line-height:1.8!important}
+
+/* ===== توحيد الهيدر — مشروعك (بلا أي تغيير ألوان) ===== */
+/* ١) صفر عناصر عايمة فوق المحتوى: شريط التنقل، الكِت دوك، كبسولة الألوان */
+.saminav,.kitdock,.si-fab,.si-bar{display:none!important}
+body.has-dock,body.has-dock.dock-min{padding-bottom:0!important}
+/* ٢) الهيدر صف واحد جوّه نفس عمود المحتوى */
+html header>div[class*="max-w-"]{flex-wrap:nowrap!important;align-items:center;gap:10px}
+html header>div[class*="max-w-"]>a:first-child{order:1;flex:0 0 auto;min-width:0}
+html header>div[class*="max-w-"]>nav{order:2;flex:0 1 auto;min-width:0;flex-wrap:nowrap!important}
+html header>div[class*="max-w-"]>div:not(.sami-headbar){order:4;flex:0 0 auto}
+html header .sami-headbar.inline{order:3;flex:0 0 auto!important;margin:0!important;gap:4px}
+html header .sami-headbar.inline a,html header .sami-headbar.inline button{width:34px;height:34px;min-width:34px}
+html header .sami-headbar .sami-hb-a11y{font-size:15px}
+/* ٣) زر «اختبر فكرتك مجانًا» مكرر لنفس لينك القائمة → بيتشال من صف الديسكتوب */
+@media(min-width:1024px){html header>div[class*="max-w-"]>div:not(.sami-headbar)>a{display:none!important}}
+/* ٤) ضبط المساحات عشان الصف يفضل صف واحد على كل العروض */
+@media(min-width:1024px) and (max-width:1279px){
+  html header>div[class*="max-w-"]>nav a{padding-inline:6px!important;font-size:12.5px!important}
+}
+@media(max-width:430px){
+  html header>div[class*="max-w-"]>a:first-child>span:last-child>span:last-child{display:none!important}
+}
+/* ٥) ☰ شغّال على كل العروض: القائمة المنسدلة تظهر فوق ١٠٢٤ كمان */
+html header>nav[class*="lg:hidden"]{display:grid!important}
