@@ -57,6 +57,9 @@
     return out;
   }
   function themeIcon() {
+    /* قاعدة سامي (نهائية): أيقونة الألوان = ملفه هو، مش حرف ومش رسم من عندنا */
+    var SAMI_COLORS = 'https://samisaleh875-ai.github.io/brand/jannat-v1/colors-jannat-256.png';
+    return '<img class="' + CSS + ' si-site-ico si-colors-ico" src="' + SAMI_COLORS + '" alt="" width="26" height="26" decoding="async" style="width:26px;height:26px;border-radius:7px;object-fit:contain;display:block">';
     var _src = (function () {
       try {
         var m = document.querySelector('img[src*="/brand/"][src*="header.webp"]');
@@ -565,6 +568,9 @@
     var root = host.shadowRoot || host;
     var b = root.querySelector('button[aria-controls], button[aria-expanded]');
     if (!b) return;
+    /* ٢٠ ديسمبر: لو الزر أصلاً «Aa» نص من غير أطفال — سيبنا منه (opt-out طبيعي) */
+    if (b.childElementCount === 0 && (b.textContent || '').trim() === 'Aa') return;
+    if (b.getAttribute('data-a11y-native') === '1') return;
     var lab = b.getAttribute('aria-label') || '';
     /* ٢٠ ديسمبر: الأيقونة بقت «Aa» بدل رسمة الشخص — سامي طلب كده */
     /* 20 Dec: any child (site logo / svg / walking person) is removed; the trigger is text only */
