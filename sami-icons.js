@@ -58,27 +58,7 @@
     return out;
   }
   function themeIcon() {
-    var _src = (function () {
-      try {
-        var m = document.querySelector('img[src*="/brand/"][src*="header.webp"]');
-        if (m) return m.getAttribute('src');
-        var l = document.querySelector('link[rel="apple-touch-icon"]') || document.querySelector('link[rel~="icon"]');
-        var h = l && (l.getAttribute('href') || '');
-        return (h && !/^data:/i.test(h)) ? h : null;
-      } catch (e) { return null; }
-    })();
-    if (_src) return '<img class="' + CSS + ' si-site-ico" src="' + _src + '" alt="" width="26" height="26" decoding="async" style="width:26px;height:26px;border-radius:7px;object-fit:cover;display:block">';
-    var pal = palettes(), seq = ORDER.filter(function (k) { return pal[k]; }).slice(0, 4);
-    var c = 12, r = 10.4, q = '';
-    for (var i = 0; i < seq.length; i++) {
-      var a0 = (i * 90 - 90) * Math.PI / 180, a1 = ((i + 1) * 90 - 90) * Math.PI / 180;
-      var x0 = (c + r * Math.cos(a0)).toFixed(2), y0 = (c + r * Math.sin(a0)).toFixed(2);
-      var x1 = (c + r * Math.cos(a1)).toFixed(2), y1 = (c + r * Math.sin(a1)).toFixed(2);
-      q += '<path d="M' + c + ' ' + c + ' L' + x0 + ' ' + y0 + ' A' + r + ' ' + r + ' 0 0 1 ' + x1 + ' ' + y1 + ' Z" fill="' + pal[seq[i]][1] + '" stroke="none"/>';
-    }
-    q += '<path d="M' + c + ' ' + (c - r) + 'V' + (c + r) + 'M' + (c - r) + ' ' + c + 'H' + (c + r) + '" stroke="currentColor" stroke-opacity=".45" stroke-width="1" fill="none"/>';
-    q += '<circle cx="' + c + '" cy="' + c + '" r="' + r + '" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="1"/>';
-    return '<svg class="' + CSS + ' si-theme" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + q + '</svg>';
+    return '<span class="si-site-ico sami-site-icon" aria-hidden="true"></span>';
   }
 
   function store() {
