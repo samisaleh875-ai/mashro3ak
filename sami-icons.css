@@ -55,7 +55,3 @@ html[dir="rtl"] .si-btn:hover .si-dir,html[dir="rtl"] .si-btn:focus-visible .si-
   background:color-mix(in srgb,currentColor 6%,#fff);box-shadow:0 4px 16px rgba(0,0,0,.18)}
 .si-fab .si-btn{width:44px;height:44px;min-width:44px;border-radius:14px}
 .si-fab .si-btn .si{width:24px;height:24px}
-
-/* شعار مشروعك نفسه داخل زر الألوان */
-.si-theme-btn .sami-site-icon{width:34px;height:34px;min-width:34px;display:block;border-radius:10px;background-image:url('/brand/sami-site-logos/sprite.svg');background-size:400% 400%;background-position:33.333% 0%;background-repeat:no-repeat;border:1px solid rgba(255,255,255,.28);object-fit:initial}
-.si-bar{display:none!important}

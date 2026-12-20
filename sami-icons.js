@@ -37,8 +37,10 @@
 
   /* الأربع ألوان: بتتقري من theme.css نفسها (CSSOM)، وأي رقم مكتوب هنا احتياطي بس */
   var FALLBACK = { gold: ['#7d5430', '#b3893f'], emerald: ['#0b5a46', '#0d6b52'], bronze: ['#8a5a30', '#a8763f'], sky: ['#17607e', '#1b6d8c'] };
-  var NAMES = { gold: 'ذهبي', emerald: 'زمردي', bronze: 'برونزي', sky: 'سماوي' };
-  var ORDER = ['bronze', 'gold', 'emerald', 'sky'];
+  var NAMES = { gold: 'ذهبي', emerald: 'زمردي', bronze: 'برونزي', sky: 'سماوي',
+    rose: 'وردي', violet: 'بنفسجي', teal: 'فيروزي', olive: 'زيتوني', sand: 'رملي', navy: 'كحلي',
+    midnight: 'ليلي غامق', plum: 'برقوقي غامق', forest: 'أخضر غامق' };
+  var ORDER = ['bronze', 'gold', 'emerald', 'sky', 'rose', 'violet', 'teal', 'olive', 'sand', 'navy', 'midnight', 'plum', 'forest'];
   function palettes() {
     var out = {}, k;
     try {
@@ -58,7 +60,27 @@
     return out;
   }
   function themeIcon() {
-    return '<span class="si-site-ico sami-site-icon" aria-hidden="true"></span>';
+    var _src = (function () {
+      try {
+        var m = document.querySelector('img[src*="/brand/"][src*="header.webp"]');
+        if (m) return m.getAttribute('src');
+        var l = document.querySelector('link[rel="apple-touch-icon"]') || document.querySelector('link[rel~="icon"]');
+        var h = l && (l.getAttribute('href') || '');
+        return (h && !/^data:/i.test(h)) ? h : null;
+      } catch (e) { return null; }
+    })();
+    if (_src) return '<img class="' + CSS + ' si-site-ico" src="' + _src + '" alt="" width="26" height="26" decoding="async" style="width:26px;height:26px;border-radius:7px;object-fit:cover;display:block">';
+    var pal = palettes(), seq = ORDER.filter(function (k) { return pal[k]; }).slice(0, 4);
+    var c = 12, r = 10.4, q = '';
+    for (var i = 0; i < seq.length; i++) {
+      var a0 = (i * 90 - 90) * Math.PI / 180, a1 = ((i + 1) * 90 - 90) * Math.PI / 180;
+      var x0 = (c + r * Math.cos(a0)).toFixed(2), y0 = (c + r * Math.sin(a0)).toFixed(2);
+      var x1 = (c + r * Math.cos(a1)).toFixed(2), y1 = (c + r * Math.sin(a1)).toFixed(2);
+      q += '<path d="M' + c + ' ' + c + ' L' + x0 + ' ' + y0 + ' A' + r + ' ' + r + ' 0 0 1 ' + x1 + ' ' + y1 + ' Z" fill="' + pal[seq[i]][1] + '" stroke="none"/>';
+    }
+    q += '<path d="M' + c + ' ' + (c - r) + 'V' + (c + r) + 'M' + (c - r) + ' ' + c + 'H' + (c + r) + '" stroke="currentColor" stroke-opacity=".45" stroke-width="1" fill="none"/>';
+    q += '<circle cx="' + c + '" cy="' + c + '" r="' + r + '" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="1"/>';
+    return '<svg class="' + CSS + ' si-theme" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + q + '</svg>';
   }
 
   function store() {
@@ -86,15 +108,47 @@
     closePop();
     var el = document.createElement('div');
     el.className = 'si-theme-pop'; el.setAttribute('role', 'group'); el.setAttribute('aria-label', 'ألوان الموقع');
+    popStyle();
     var pal = palettes(), cur = curPalette();
+    var avail = ORDER.filter(function (k) { return !!pal[k]; });
+    var step = document.createElement('div');
+    step.className = 'si-theme-step';
+    var prevB = document.createElement('button');
+    prevB.type = 'button'; prevB.className = 'si-step-btn si-step-prev';
+    prevB.setAttribute('aria-label', 'اللون السابق'); prevB.textContent = '\u2039';
+    var curB = document.createElement('b');
+    curB.className = 'si-step-cur'; curB.textContent = (NAMES[cur] || cur);
+    var nextB = document.createElement('button');
+    nextB.type = 'button'; nextB.className = 'si-step-btn si-step-next';
+    nextB.setAttribute('aria-label', 'اللون التالي'); nextB.textContent = '\u203A';
+    step.appendChild(prevB); step.appendChild(curB); step.appendChild(nextB);
+    el.appendChild(step);
+    var list = document.createElement('div');
+    list.className = 'si-theme-list';
+    el.appendChild(list);
+    function paintStep(active) {
+      curB.textContent = (NAMES[active] || active);
+      var bs = list.querySelectorAll('button');
+      for (var i = 0; i < bs.length; i++) bs[i].setAttribute('aria-pressed', String(bs[i].getAttribute('data-k') === active));
+    }
+    function stepBy(d) {
+      var a = curPalette(), i = avail.indexOf(a);
+      if (i < 0) i = 0;
+      i = (i + d + avail.length) % avail.length;
+      setPalette(avail[i]);
+      paintStep(avail[i]);
+    }
+    prevB.addEventListener('click', function (e) { e.stopPropagation(); stepBy(-1); });
+    nextB.addEventListener('click', function (e) { e.stopPropagation(); stepBy(1); });
     ORDER.forEach(function (k) {
       if (!pal[k]) return;
       var b = document.createElement('button');
-      b.type = 'button'; b.setAttribute('aria-pressed', String(k === cur));
+      b.type = 'button'; b.setAttribute('data-k', k); b.setAttribute('aria-pressed', String(k === cur));
       b.innerHTML = '<i style="background:' + pal[k][1] + '"></i><span>' + (NAMES[k] || k) + '</span>';
       b.addEventListener('click', function () { setPalette(k); closePop(); });
-      el.appendChild(b);
+      list.appendChild(b);
     });
+    paintStep(cur);
     document.body.appendChild(el);
     var r = anchor.getBoundingClientRect(), w = el.offsetWidth, h = el.offsetHeight;
     var left = Math.min(Math.max(8, r.left - w / 2 + r.width / 2), innerWidth - w - 8);
@@ -103,6 +157,17 @@
     document.addEventListener('keydown', esc, true);
     setTimeout(function () { document.addEventListener('click', closePop, true); }, 0);
     el._anchor = anchor;
+  }
+  function popStyle() {
+    if (document.getElementById('si-theme-step-css')) return;
+    var st = document.createElement('style');
+    st.id = 'si-theme-step-css';
+    st.textContent = '.si-theme-step{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px}'
+      + '.si-theme-step .si-step-btn{width:46px;height:46px;border-radius:12px;border:2px solid rgba(0,0,0,.18);background:#fff;color:#1d2a24;font-size:26px;font-weight:800;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}'
+      + '.si-theme-step .si-step-btn:active{transform:scale(.95)}'
+      + '.si-theme-step .si-step-cur{flex:1;text-align:center;font-size:15px;font-weight:800}'
+      + '.si-theme-list{display:grid;grid-template-columns:1fr;gap:2px;max-height:46vh;overflow:auto}';
+    (document.head || document.documentElement).appendChild(st);
   }
   function esc(e) { if (e.key === 'Escape') closePop(); }
   function closePop() {
