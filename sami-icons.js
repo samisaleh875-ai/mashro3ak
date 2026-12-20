@@ -23,9 +23,8 @@
 
   function svg(name, extra) {
     if (name === 'a11y') return '<svg class="' + CSS + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
-      '<circle cx="12" cy="5.9" r="2.2" fill="currentColor" stroke="none"/>' +
-      '<path d="M12 9.2v5.4"/><path d="M7.4 11c3 1.2 6.2 1.2 9.2 0"/>' +
-      '<path d="M12 14.6 9.4 20.4"/><path d="M12 14.6 14.6 20.4"/></svg>';
+      '<text x="12" y="16.8" text-anchor="middle" font-size="12.5" font-weight="800" ' +
+      'font-family="system-ui,Tahoma,Arial,sans-serif" style="fill:currentColor;stroke:none">Aa</text></svg>';
     var d = P[name] || '';
     var body = '<path d="' + d + '"/>';
     if (KNOBS[name]) body += KNOBS[name].map(function (c) {
@@ -36,11 +35,9 @@
   }
 
   /* الأربع ألوان: بتتقري من theme.css نفسها (CSSOM)، وأي رقم مكتوب هنا احتياطي بس */
-  var FALLBACK = { gold: ['#7d5430', '#b3893f'], emerald: ['#0b5a46', '#0d6b52'], bronze: ['#8a5a30', '#a8763f'], sky: ['#17607e', '#1b6d8c'] };
-  var NAMES = { gold: 'ذهبي', emerald: 'زمردي', bronze: 'برونزي', sky: 'سماوي',
-    rose: 'وردي', violet: 'بنفسجي', teal: 'فيروزي', olive: 'زيتوني', sand: 'رملي', navy: 'كحلي',
-    midnight: 'ليلي غامق', plum: 'برقوقي غامق', forest: 'أخضر غامق' };
-  var ORDER = ['bronze', 'gold', 'emerald', 'sky', 'rose', 'violet', 'teal', 'olive', 'sand', 'navy', 'midnight', 'plum', 'forest'];
+  var FALLBACK = { bronze: ['#8a5a30', '#a8763f'], gold: ['#7d5430', '#b3893f'], emerald: ['#0b5a46', '#0d6b52'], sky: ['#17607e', '#1b6d8c'], sand: ['#8b6b34', '#a9853f'], olive: ['#5f6b2a', '#7c8a3a'], rose: ['#9d3b52', '#c25b74'], amber: ['#a8681a', '#c98429'], turquoise: ['#0f6f6a', '#15938c'], navy: ['#3a6ea5', '#4f86c0'], violet: ['#5b3f9e', '#7a5fc0'], charcoal: ['#6b7a86', '#8b9aa6'], night: ['#2f6f8f', '#4a90b0'] };
+  var NAMES = { bronze: 'برونزي', gold: 'ذهبي', emerald: 'زمردي', sky: 'سماوي', sand: 'رملي', olive: 'زيتوني', rose: 'وردي', amber: 'عنبري', turquoise: 'فيروزي', navy: 'كحلي', violet: 'بنفسجي', charcoal: 'فحمي', night: 'ليلي' };
+  var ORDER = ['bronze', 'gold', 'emerald', 'sky', 'sand', 'olive', 'rose', 'amber', 'turquoise', 'navy', 'violet', 'charcoal', 'night'];
   function palettes() {
     var out = {}, k;
     try {
@@ -110,45 +107,38 @@
     el.className = 'si-theme-pop'; el.setAttribute('role', 'group'); el.setAttribute('aria-label', 'ألوان الموقع');
     popStyle();
     var pal = palettes(), cur = curPalette();
-    var avail = ORDER.filter(function (k) { return !!pal[k]; });
-    var step = document.createElement('div');
-    step.className = 'si-theme-step';
-    var prevB = document.createElement('button');
-    prevB.type = 'button'; prevB.className = 'si-step-btn si-step-prev';
-    prevB.setAttribute('aria-label', 'اللون السابق'); prevB.textContent = '\u2039';
-    var curB = document.createElement('b');
-    curB.className = 'si-step-cur'; curB.textContent = (NAMES[cur] || cur);
-    var nextB = document.createElement('button');
-    nextB.type = 'button'; nextB.className = 'si-step-btn si-step-next';
-    nextB.setAttribute('aria-label', 'اللون التالي'); nextB.textContent = '\u203A';
-    step.appendChild(prevB); step.appendChild(curB); step.appendChild(nextB);
-    el.appendChild(step);
-    var list = document.createElement('div');
-    list.className = 'si-theme-list';
-    el.appendChild(list);
-    function paintStep(active) {
-      curB.textContent = (NAMES[active] || active);
-      var bs = list.querySelectorAll('button');
-      for (var i = 0; i < bs.length; i++) bs[i].setAttribute('aria-pressed', String(bs[i].getAttribute('data-k') === active));
-    }
-    function stepBy(d) {
-      var a = curPalette(), i = avail.indexOf(a);
-      if (i < 0) i = 0;
-      i = (i + d + avail.length) % avail.length;
-      setPalette(avail[i]);
-      paintStep(avail[i]);
-    }
-    prevB.addEventListener('click', function (e) { e.stopPropagation(); stepBy(-1); });
-    nextB.addEventListener('click', function (e) { e.stopPropagation(); stepBy(1); });
+    el.style.gridTemplateColumns = '1fr';
+    el.style.gap = '6px';
+    el.style.padding = '28px 10px 10px';
+    el.style.width = '248px';
+    el.style.maxWidth = 'calc(100vw - 16px)';
+    el.style.boxSizing = 'border-box';
+    var xb = document.createElement('button');
+    xb.type = 'button';
+    xb.className = 'si-grid13-x';
+    xb.innerHTML = '&times;';
+    xb.setAttribute('aria-label', 'إغلاق');
+    xb.style.cssText = 'position:absolute;top:2px;inset-inline-end:6px;width:26px;height:26px;border:0;background:transparent;font-size:20px;line-height:1;cursor:pointer;color:inherit;padding:0';
+    xb.addEventListener('click', function (e) { e.stopPropagation(); closePop(); });
+    el.appendChild(xb);
+    var grid = document.createElement('div');
+    grid.className = 'si-grid13-g';
+    grid.style.cssText = 'display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:100%';
     ORDER.forEach(function (k) {
       if (!pal[k]) return;
       var b = document.createElement('button');
-      b.type = 'button'; b.setAttribute('data-k', k); b.setAttribute('aria-pressed', String(k === cur));
-      b.innerHTML = '<i style="background:' + pal[k][1] + '"></i><span>' + (NAMES[k] || k) + '</span>';
-      b.addEventListener('click', function () { setPalette(k); closePop(); });
-      list.appendChild(b);
+      b.type = 'button';
+      b.setAttribute('data-k', k);
+      b.setAttribute('aria-pressed', String(k === cur));
+      b.setAttribute('aria-label', (NAMES[k] || k));
+      b.setAttribute('title', (NAMES[k] || k));
+      b.style.cssText = 'height:46px;min-width:0;padding:0;border-radius:10px;border:1px solid rgba(0,0,0,.18);cursor:pointer;display:block;'
+        + 'background:linear-gradient(135deg,' + pal[k][1] + ' 0%,' + pal[k][1] + ' 52%,' + pal[k][0] + ' 52%,' + pal[k][0] + ' 100%)';
+      if (k === cur) { b.style.outline = '3px solid currentColor'; b.style.outlineOffset = '2px'; }
+      b.addEventListener('click', function (e) { e.stopPropagation(); setPalette(k); closePop(); });
+      grid.appendChild(b);
     });
-    paintStep(cur);
+    el.appendChild(grid);
     document.body.appendChild(el);
     var r = anchor.getBoundingClientRect(), w = el.offsetWidth, h = el.offsetHeight;
     var left = Math.min(Math.max(8, r.left - w / 2 + r.width / 2), innerWidth - w - 8);
