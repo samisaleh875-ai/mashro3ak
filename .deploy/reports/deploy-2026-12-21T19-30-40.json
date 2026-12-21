@@ -1,0 +1,47 @@
+{
+  "project": "mashro3ak",
+  "root": "/workspace/fix/mashro3ak",
+  "started_at": "2026-12-21T19:30:40Z",
+  "steps": [
+    {
+      "name": "gate",
+      "at": "2026-12-21T19:30:41Z",
+      "code": 0,
+      "report": "/workspace/fix/mashro3ak/.deploy/reports/gate-2026-12-21T19-30-40.json"
+    },
+    {
+      "name": "previous",
+      "at": "2026-12-21T19:30:41Z",
+      "deployment": "2558a518"
+    },
+    {
+      "name": "deploy",
+      "at": "2026-12-21T19:30:56Z",
+      "deployment_id": "dcf2705f-592e-4862-a3d1-d319bed176be",
+      "url": "https://dcf2705f.mashro3ak.pages.dev",
+      "short_id": "dcf2705f"
+    },
+    {
+      "name": "ready",
+      "at": "2026-12-21T19:30:57Z",
+      "ready": true,
+      "waited_s": 1
+    },
+    {
+      "name": "verify",
+      "at": "2026-12-21T19:31:11Z",
+      "code": 1,
+      "report": "/workspace/fix/mashro3ak/.deploy/reports/verify-2026-12-21T19-30-40.json"
+    }
+  ],
+  "result": "ROLLED_BACK",
+  "rollback": {
+    "to": "2558a518",
+    "at": "2026-12-21T19:31:25Z",
+    "seconds_after_deploy": 15,
+    "verify_after": "pass",
+    "report": "/workspace/fix/mashro3ak/.deploy/reports/verify-after-rollback-2026-12-21T19-30-40.json"
+  },
+  "finished_at": "2026-12-21T19:31:25Z",
+  "seconds": 45
+}

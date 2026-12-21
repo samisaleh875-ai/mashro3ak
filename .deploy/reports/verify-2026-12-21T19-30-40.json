@@ -1,0 +1,86 @@
+{
+  "verify": "post-deploy",
+  "version": 1,
+  "project": "mashro3ak",
+  "base": "https://mashro3ak.pages.dev",
+  "ran_at": "2026-12-21T19:30:58Z",
+  "widths": [
+    360,
+    1440
+  ],
+  "pages": [
+    {
+      "page": "/",
+      "width": 360,
+      "url": "https://mashro3ak.pages.dev/",
+      "status": 200,
+      "title": "مشروعك — أفكار مشاريع جاهزة للتنفيذ",
+      "overflow": 0,
+      "consoleErrors": 6,
+      "pageErrors": 0,
+      "failedRequests": 5,
+      "badResponses": 1
+    },
+    {
+      "page": "/",
+      "width": 1440,
+      "url": "https://mashro3ak.pages.dev/",
+      "status": 200,
+      "title": "مشروعك — أفكار مشاريع جاهزة للتنفيذ",
+      "overflow": 0,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "failedRequests": 0,
+      "badResponses": 0
+    }
+  ],
+  "api": [],
+  "icons": [
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "content_type": "image/vnd.microsoft.icon",
+      "bytes": 32038,
+      "ok": true
+    },
+    {
+      "path": "/brand/mashro3ak-v1/favicon.ico",
+      "status": 200,
+      "content_type": "image/vnd.microsoft.icon",
+      "bytes": 4017,
+      "ok": true
+    },
+    {
+      "path": "/brand/mashro3ak-v1/apple-touch-icon.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 60429,
+      "ok": true
+    }
+  ],
+  "failures": [
+    {
+      "kind": "console",
+      "msg": "/ @360: 6 خطأ كونسول — Refused to apply style from 'https://mashro3ak.pages.dev/sami-color-icon.css?v=mxxo4et7' because its MIME type ('text/html') is not a supported stylesheet MIME type, and strict MIME checking is enabled. | Refused to apply style from 'https://mashro3ak.pages.dev/sami-theme-adapter.css?v=mxxo4et7' because its MIME type ('text/html') is not a supported stylesheet MIME type, and strict MIME checking is enabled. | Failed to load resource: the server responded with a status of 404 ()"
+    },
+    {
+      "kind": "asset-404",
+      "msg": "/ @360: 5 أصل فشل — https://mashro3ak.pages.dev/sami-color-icon.css?v=mxxo4et7 :: net::ERR_ABORTED | https://mashro3ak.pages.dev/sami-theme-adapter.css?v=mxxo4et7 :: net::ERR_ABORTED | https://mashro3ak.pages.dev/sami-color-icon.js?v=mxxo4et7 :: net::ERR_ABORTED"
+    },
+    {
+      "kind": "bad-response",
+      "msg": "/ @360: 404 https://mashro3ak.pages.dev/sami-color-icon.js?v=mxxo4et7"
+    }
+  ],
+  "warnings": [],
+  "requests": 5,
+  "finished_at": "2026-12-21T19:31:04Z",
+  "result": "FAIL",
+  "summary": {
+    "pages_checked": 2,
+    "api_checked": 0,
+    "icons_checked": 3,
+    "failures": 3,
+    "requests": 5
+  }
+}
