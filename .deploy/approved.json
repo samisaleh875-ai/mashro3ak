@@ -1,8 +1,8 @@
 {
   "project": "mashro3ak",
-  "version": "debe990c90b1",
-  "commit": "debe990c90b16c90a7c3e4c8eadd9437b1d3ba0e",
-  "tree_hash": "b508b292fb8e1d1326b13e516ce439f70791403e2032daf250e0c2c55e54a81c",
+  "version": "4a5599fc428d",
+  "commit": "4a5599fc428d13b54bbe8448630dff5e2bdb2c47",
+  "tree_hash": "9949531384279eb882ad5d53750b4c30c6dd118f099b8c8f2745df6e5f7c601a",
   "files": [
     "404.html",
     "97c322496f1efff65abe43f69d9b7b14.txt",
@@ -235,6 +235,8 @@
     "ru/manifest.webmanifest",
     "sami-a11y-std.js",
     "sami-a11y.js",
+    "sami-apps-block.css",
+    "sami-apps-block.js",
     "sami-color-icon.css",
     "sami-color-icon.js",
     "sami-colors.js",
@@ -287,7 +289,7 @@
     "ur/jq-brand.css",
     "ur/manifest.webmanifest"
   ],
-  "approved_at": "2026-12-21T19:31:50Z",
+  "approved_at": "2026-12-21T19:49:14Z",
   "approved_by": "approve.mjs",
-  "snapshot": "/workspace/fix/mashro3ak/.deploy/approved/debe990c90b1/mashro3ak-debe990c90b1.tar.gz"
+  "snapshot": "/workspace/fix/mashro3ak/.deploy/approved/4a5599fc428d/mashro3ak-4a5599fc428d.tar.gz"
 }
