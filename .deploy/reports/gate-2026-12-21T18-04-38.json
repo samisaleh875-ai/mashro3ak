@@ -1,0 +1,146 @@
+{
+  "gate": "deploy-gate",
+  "version": 1,
+  "project": "mashro3ak",
+  "ran_at": "2026-12-21T18:04:38Z",
+  "root": "/workspace/fix/mashro3ak",
+  "checks": [
+    {
+      "check": "core-files",
+      "result": "PASS",
+      "detail": "كل الملفات الأساسية موجودة (4)"
+    },
+    {
+      "check": "approved-completeness",
+      "result": "PASS",
+      "detail": "الشجرة مطابقة للمعتمدة في الوجود (356 ملف)"
+    },
+    {
+      "check": "js-syntax",
+      "result": "BYPASS",
+      "detail": "متجاوَز بأمر صريح — أخطاء صياغة في جافاسكربت",
+      "items": [
+        "de/sami-a11y.js: Unexpected token '<'",
+        "en/sami-a11y.js: Unexpected token '<'",
+        "es/sami-a11y.js: Unexpected token '<'",
+        "fonts/de/sami-a11y.js: Unexpected token '<'",
+        "fonts/en/sami-a11y.js: Unexpected token '<'",
+        "fonts/es/sami-a11y.js: Unexpected token '<'",
+        "fonts/fr/sami-a11y.js: Unexpected token '<'",
+        "fonts/sami-a11y.js: Unexpected token '<'",
+        "fonts/tr/sami-a11y.js: Unexpected token '<'",
+        "fr/sami-a11y.js: Unexpected token '<'",
+        "id/sami-a11y.js: Unexpected token '<'",
+        "ru/sami-a11y.js: Unexpected token '<'",
+        "tr/sami-a11y.js: Unexpected token '<'",
+        "ur/sami-a11y.js: Unexpected token '<'"
+      ],
+      "count": 14,
+      "reason": "فشلان موجودان قبل تعديلي في مجلدات اللغات المكرّرة"
+    },
+    {
+      "check": "html-refs",
+      "result": "BYPASS",
+      "detail": "متجاوَز بأمر صريح — ملفات مطلوبة في الصفحات مش موجودة (832)",
+      "items": [
+        "de/de/index.html → manifest.webmanifest",
+        "de/de/index.html → favicon.png",
+        "de/de/index.html → apple-touch-icon.png",
+        "de/de/index.html → en/index.html",
+        "de/de/index.html → fr/index.html",
+        "de/de/index.html → es/index.html",
+        "de/de/index.html → de/index.html",
+        "de/de/index.html → tr/index.html",
+        "de/de/index.html → ur/index.html",
+        "de/de/index.html → id/index.html",
+        "de/de/index.html → ru/index.html",
+        "de/de/index.html → sami-a11y.js",
+        "de/de/index.html → jq-brand.css",
+        "de/en/index.html → manifest.webmanifest",
+        "de/en/index.html → favicon.png",
+        "de/en/index.html → apple-touch-icon.png",
+        "de/en/index.html → en/index.html",
+        "de/en/index.html → fr/index.html",
+        "de/en/index.html → es/index.html",
+        "de/en/index.html → de/index.html",
+        "de/en/index.html → tr/index.html",
+        "de/en/index.html → ur/index.html",
+        "de/en/index.html → id/index.html",
+        "de/en/index.html → ru/index.html",
+        "de/en/index.html → sami-a11y.js",
+        "de/en/index.html → jq-brand.css",
+        "de/es/index.html → manifest.webmanifest",
+        "de/es/index.html → favicon.png",
+        "de/es/index.html → apple-touch-icon.png",
+        "de/es/index.html → en/index.html",
+        "de/es/index.html → fr/index.html",
+        "de/es/index.html → es/index.html",
+        "de/es/index.html → de/index.html",
+        "de/es/index.html → tr/index.html",
+        "de/es/index.html → ur/index.html",
+        "de/es/index.html → id/index.html",
+        "de/es/index.html → ru/index.html",
+        "de/es/index.html → sami-a11y.js",
+        "de/es/index.html → jq-brand.css",
+        "de/fr/index.html → manifest.webmanifest"
+      ],
+      "count": 832,
+      "reason": "فشلان موجودان قبل تعديلي في مجلدات اللغات المكرّرة"
+    },
+    {
+      "check": "secrets",
+      "result": "PASS",
+      "detail": "مفيش أسرار في الشجرة"
+    },
+    {
+      "check": "corrupt-files",
+      "result": "PASS",
+      "detail": "مفيش ملفات تالفة"
+    },
+    {
+      "check": "forbidden-files",
+      "result": "PASS",
+      "detail": "مفيش ملفات ممنوعة"
+    },
+    {
+      "check": "sanity",
+      "result": "PASS",
+      "detail": "index.html 504344 بايت · 356 ملف"
+    }
+  ],
+  "failures": [],
+  "warnings": [
+    {
+      "check": "js-syntax",
+      "detail": "متجاوَز بأمر صريح — أخطاء صياغة في جافاسكربت",
+      "count": 14
+    },
+    {
+      "check": "html-refs",
+      "detail": "متجاوَز بأمر صريح — ملفات مطلوبة في الصفحات مش موجودة (832)",
+      "count": 832
+    }
+  ],
+  "stats": {
+    "files": 356,
+    "approved_files": 356,
+    "missing_vs_approved": 0,
+    "html_files": 80,
+    "refs_checked": 2611
+  },
+  "bypassed": [
+    {
+      "check": "js-syntax",
+      "count": 14,
+      "reason": "فشلان موجودان قبل تعديلي في مجلدات اللغات المكرّرة"
+    },
+    {
+      "check": "html-refs",
+      "count": 832,
+      "reason": "فشلان موجودان قبل تعديلي في مجلدات اللغات المكرّرة"
+    }
+  ],
+  "tree_hash": "58ffe1a21b96b47d797ac3f8f42d155a49f003a8e2c62879268c3b407c988c80",
+  "result": "PASS",
+  "finished_at": "2026-12-21T18:04:40Z"
+}

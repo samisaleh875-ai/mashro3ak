@@ -1,0 +1,55 @@
+{
+  "id": "mashro3ak",
+  "name_ar": "مشروعك",
+  "url": "https://mashro3ak.pages.dev",
+  "repo": "samisaleh875-ai/mashro3ak",
+  "platform": "cloudflare-pages",
+  "platform_project": "mashro3ak",
+  "branch": "main",
+  "deploy_root": ".",
+  "require": {
+    "core": [
+      "index.html",
+      "404.html",
+      "robots.txt",
+      "sitemap.xml"
+    ],
+    "dirs": [],
+    "functions": false
+  },
+  "pages": [
+    "/"
+  ],
+  "api": [],
+  "widths": [
+    360,
+    1440
+  ],
+  "max_requests": 400,
+  "approved": {
+    "version": "6d9d22d3-966c-4acf-a718-6b0a7fdc0bcf",
+    "commit": "5dd48d78db2082a909da53b175f53fd773c9d737",
+    "tree_hash": "58ffe1a21b96b47d797ac3f8f42d155a49f003a8e2c62879268c3b407c988c80",
+    "files": 356,
+    "approved_at": "2026-12-21T18:05:04Z",
+    "snapshot": "/workspace/fix/mashro3ak/.deploy/approved/5dd48d78db20/mashro3ak-5dd48d78db20.tar.gz",
+    "deployment_id": "6d9d22d3-966c-4acf-a718-6b0a7fdc0bcf",
+    "approved_by": "deploy.mjs"
+  },
+  "last_deploy": {
+    "at": "2026-12-21T18:05:04Z",
+    "by": "deploy.mjs",
+    "result": "success",
+    "deployment_id": "6d9d22d3-966c-4acf-a718-6b0a7fdc0bcf",
+    "short_id": "6d9d22d3",
+    "tree_hash": "58ffe1a21b96b47d797ac3f8f42d155a49f003a8e2c62879268c3b407c988c80",
+    "files": 356
+  },
+  "last_check": {
+    "at": "2026-12-21T18:05:04Z",
+    "result": "pass",
+    "failures": 0,
+    "report": "/workspace/fix/mashro3ak/.deploy/reports/verify-2026-12-21T18-04-38.json",
+    "seconds_after_deploy": 14
+  }
+}

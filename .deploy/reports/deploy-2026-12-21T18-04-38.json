@@ -1,0 +1,44 @@
+{
+  "project": "mashro3ak",
+  "root": "/workspace/fix/mashro3ak",
+  "started_at": "2026-12-21T18:04:38Z",
+  "steps": [
+    {
+      "name": "gate",
+      "at": "2026-12-21T18:04:40Z",
+      "code": 0,
+      "report": "/workspace/fix/mashro3ak/.deploy/reports/gate-2026-12-21T18-04-38.json"
+    },
+    {
+      "name": "previous",
+      "at": "2026-12-21T18:04:41Z",
+      "deployment": "e1e0ab90"
+    },
+    {
+      "name": "deploy",
+      "at": "2026-12-21T18:04:51Z",
+      "deployment_id": "6d9d22d3-966c-4acf-a718-6b0a7fdc0bcf",
+      "url": "https://6d9d22d3.mashro3ak.pages.dev",
+      "short_id": "6d9d22d3"
+    },
+    {
+      "name": "ready",
+      "at": "2026-12-21T18:04:51Z",
+      "ready": true,
+      "waited_s": 0
+    },
+    {
+      "name": "verify",
+      "at": "2026-12-21T18:05:04Z",
+      "code": 0,
+      "report": "/workspace/fix/mashro3ak/.deploy/reports/verify-2026-12-21T18-04-38.json"
+    }
+  ],
+  "result": "DEPLOYED",
+  "deployment_id": "6d9d22d3-966c-4acf-a718-6b0a7fdc0bcf",
+  "tree_hash": "58ffe1a21b96b47d797ac3f8f42d155a49f003a8e2c62879268c3b407c988c80",
+  "files": 356,
+  "finished_at": "2026-12-21T18:05:04Z",
+  "seconds": 27,
+  "verify_seconds_after_deploy": 14
+}
