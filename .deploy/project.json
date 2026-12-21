@@ -27,29 +27,29 @@
   ],
   "max_requests": 400,
   "approved": {
-    "version": "6d9d22d3-966c-4acf-a718-6b0a7fdc0bcf",
-    "commit": "5dd48d78db2082a909da53b175f53fd773c9d737",
-    "tree_hash": "58ffe1a21b96b47d797ac3f8f42d155a49f003a8e2c62879268c3b407c988c80",
-    "files": 356,
-    "approved_at": "2026-12-21T18:05:04Z",
-    "snapshot": "/workspace/fix/mashro3ak/.deploy/approved/5dd48d78db20/mashro3ak-5dd48d78db20.tar.gz",
-    "deployment_id": "6d9d22d3-966c-4acf-a718-6b0a7fdc0bcf",
+    "version": "22a3f65e-43da-4c87-8a01-a3c07f55f854",
+    "commit": "debe990c90b16c90a7c3e4c8eadd9437b1d3ba0e",
+    "tree_hash": "b508b292fb8e1d1326b13e516ce439f70791403e2032daf250e0c2c55e54a81c",
+    "files": 282,
+    "approved_at": "2026-12-21T19:32:26Z",
+    "snapshot": "/workspace/fix/mashro3ak/.deploy/approved/debe990c90b1/mashro3ak-debe990c90b1.tar.gz",
+    "deployment_id": "22a3f65e-43da-4c87-8a01-a3c07f55f854",
     "approved_by": "deploy.mjs"
   },
   "last_deploy": {
-    "at": "2026-12-21T18:05:04Z",
+    "at": "2026-12-21T19:32:26Z",
     "by": "deploy.mjs",
     "result": "success",
-    "deployment_id": "6d9d22d3-966c-4acf-a718-6b0a7fdc0bcf",
-    "short_id": "6d9d22d3",
-    "tree_hash": "58ffe1a21b96b47d797ac3f8f42d155a49f003a8e2c62879268c3b407c988c80",
-    "files": 356
+    "deployment_id": "22a3f65e-43da-4c87-8a01-a3c07f55f854",
+    "short_id": "22a3f65e",
+    "tree_hash": "b508b292fb8e1d1326b13e516ce439f70791403e2032daf250e0c2c55e54a81c",
+    "files": 282
   },
   "last_check": {
-    "at": "2026-12-21T18:05:04Z",
+    "at": "2026-12-21T19:32:26Z",
     "result": "pass",
     "failures": 0,
-    "report": "/workspace/fix/mashro3ak/.deploy/reports/verify-2026-12-21T18-04-38.json",
-    "seconds_after_deploy": 14
+    "report": "/workspace/fix/mashro3ak/.deploy/reports/verify-2026-12-21T19-31-53.json",
+    "seconds_after_deploy": 19
   }
 }
