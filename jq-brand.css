@@ -63,3 +63,13 @@ html header .sami-headbar .sami-hb-a11y{font-size:15px}
 }
 /* ٥) ☰ شغّال على كل العروض: القائمة المنسدلة تظهر فوق ١٠٢٤ كمان */
 html header>nav[class*="lg:hidden"]{display:grid!important}
+
+/* ===== إصلاح التباين (٢١ ديسمبر ٢٠٢٦) — كل نص ≥ 4.5:1، والكبير ≥ 3:1 =====
+   الفيروزي الغامق بقى غامق فعلاً (#0a4f5c) عشان الأبيض والنص الباهت يعدّوا،
+   والذهبي كنص على الغامق بقى فاتح، والذهبي كخلفية بقى نصه أبيض. */
+:root:root{--navy:#0a4f5c;--navy-2:#0a4f5c}
+[class*="bg-[var(--navy)]"] [class*="text-[var(--gold)]"]{color:#ecd39b!important}
+[class*="bg-[var(--gold)]"][class*="text-[#1d2a24]"]{color:#fff!important}
+section#plan span[class*="text-[44px]"]{color:#b08d5a!important}
+.mk30-warn{color:#6f5330!important}
+.back{color:#6f5330!important}
