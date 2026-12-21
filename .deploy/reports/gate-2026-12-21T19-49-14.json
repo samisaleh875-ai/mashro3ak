@@ -1,0 +1,61 @@
+{
+  "gate": "deploy-gate",
+  "version": 1,
+  "project": "mashro3ak",
+  "ran_at": "2026-12-21T19:49:14Z",
+  "root": "/workspace/fix/mashro3ak",
+  "checks": [
+    {
+      "check": "core-files",
+      "result": "PASS",
+      "detail": "كل الملفات الأساسية موجودة (4)"
+    },
+    {
+      "check": "approved-completeness",
+      "result": "PASS",
+      "detail": "الشجرة مطابقة للمعتمدة في الوجود (284 ملف)"
+    },
+    {
+      "check": "js-syntax",
+      "result": "PASS",
+      "detail": "صفر أخطاء صياغة (12 ملف JS)"
+    },
+    {
+      "check": "html-refs",
+      "result": "PASS",
+      "detail": "كل المراجع المحلية موجودة (467 مرجع في 16 صفحة)"
+    },
+    {
+      "check": "secrets",
+      "result": "PASS",
+      "detail": "مفيش أسرار في الشجرة"
+    },
+    {
+      "check": "corrupt-files",
+      "result": "PASS",
+      "detail": "مفيش ملفات تالفة"
+    },
+    {
+      "check": "forbidden-files",
+      "result": "PASS",
+      "detail": "مفيش ملفات ممنوعة"
+    },
+    {
+      "check": "sanity",
+      "result": "PASS",
+      "detail": "index.html 504798 بايت · 284 ملف"
+    }
+  ],
+  "failures": [],
+  "warnings": [],
+  "stats": {
+    "files": 284,
+    "approved_files": 284,
+    "missing_vs_approved": 0,
+    "html_files": 16,
+    "refs_checked": 467
+  },
+  "tree_hash": "9949531384279eb882ad5d53750b4c30c6dd118f099b8c8f2745df6e5f7c601a",
+  "result": "PASS",
+  "finished_at": "2026-12-21T19:49:16Z"
+}
