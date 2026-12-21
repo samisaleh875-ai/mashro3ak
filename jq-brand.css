@@ -73,3 +73,4 @@ html header>nav[class*="lg:hidden"]{display:grid!important}
 section#plan span[class*="text-[44px]"]{color:#b08d5a!important}
 .mk30-warn{color:#6f5330!important}
 .back{color:#6f5330!important}
+[class*="bg-[var(--navy)]"] [class*="text-white/60"],[class*="bg-[var(--navy)]"] [class*="text-white/70"]{color:#dfeaec!important}
