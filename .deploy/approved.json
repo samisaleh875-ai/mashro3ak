@@ -1,8 +1,8 @@
 {
   "project": "mashro3ak",
-  "version": "4a5599fc428d",
-  "commit": "4a5599fc428d13b54bbe8448630dff5e2bdb2c47",
-  "tree_hash": "9949531384279eb882ad5d53750b4c30c6dd118f099b8c8f2745df6e5f7c601a",
+  "version": "b69b84efc09e",
+  "commit": "b69b84efc09eed9e2097fd66f7f033a1a05a132a",
+  "tree_hash": "27fe75c232d20929f7f64df6f40dadd655751ae280b077044161a0ecd1fde583",
   "files": [
     "404.html",
     "97c322496f1efff65abe43f69d9b7b14.txt",
@@ -289,7 +289,7 @@
     "ur/jq-brand.css",
     "ur/manifest.webmanifest"
   ],
-  "approved_at": "2026-12-21T19:49:14Z",
+  "approved_at": "2026-12-21T19:53:48Z",
   "approved_by": "approve.mjs",
-  "snapshot": "/workspace/fix/mashro3ak/.deploy/approved/4a5599fc428d/mashro3ak-4a5599fc428d.tar.gz"
+  "snapshot": "/workspace/fix/mashro3ak/.deploy/approved/b69b84efc09e/mashro3ak-b69b84efc09e.tar.gz"
 }
