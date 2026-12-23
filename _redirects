@@ -1,0 +1,47 @@
+# مشروعك اتدمج في روافد — ٢٣ ديسمبر ٢٠٢٦
+# الموقع بقى تحويلات ٣٠١ بس. الترتيب مهم: الأصول الأول، وبعدها الالتقاط العام.
+
+# الأصول: تحويل لمكانها في روافد (مش للصفحة)
+/favicon.ico          https://rawafed-dio.pages.dev/favicon.ico          301
+/icon-192.png         https://rawafed-dio.pages.dev/icon-192.png         301
+/icon-512.png         https://rawafed-dio.pages.dev/icon-512.png         301
+/apple-touch-icon.png https://rawafed-dio.pages.dev/icon-192.png         301
+/manifest.webmanifest https://rawafed-dio.pages.dev/manifest.webmanifest 301
+/robots.txt           https://rawafed-dio.pages.dev/robots.txt           301
+
+# الصفحات القديمة → مكانها الجديد
+/             https://rawafed-dio.pages.dev/projects/   301
+/index.html   https://rawafed-dio.pages.dev/projects/   301
+/contact      https://rawafed-dio.pages.dev/contact    301
+/contact/     https://rawafed-dio.pages.dev/contact    301
+/contact.html https://rawafed-dio.pages.dev/contact    301
+/privacy      https://rawafed-dio.pages.dev/privacy    301
+/privacy/     https://rawafed-dio.pages.dev/privacy    301
+/privacy.html https://rawafed-dio.pages.dev/privacy    301
+/terms        https://rawafed-dio.pages.dev/terms      301
+/terms/       https://rawafed-dio.pages.dev/terms      301
+/terms.html   https://rawafed-dio.pages.dev/terms      301
+
+# اللغات القديمة
+/en  https://rawafed-dio.pages.dev/projects/  301
+/en/ https://rawafed-dio.pages.dev/projects/  301
+/de  https://rawafed-dio.pages.dev/projects/  301
+/de/ https://rawafed-dio.pages.dev/projects/  301
+/es  https://rawafed-dio.pages.dev/projects/  301
+/es/ https://rawafed-dio.pages.dev/projects/  301
+/fr  https://rawafed-dio.pages.dev/projects/  301
+/fr/ https://rawafed-dio.pages.dev/projects/  301
+/id  https://rawafed-dio.pages.dev/projects/  301
+/id/ https://rawafed-dio.pages.dev/projects/  301
+/ru  https://rawafed-dio.pages.dev/projects/  301
+/ru/ https://rawafed-dio.pages.dev/projects/  301
+/tr  https://rawafed-dio.pages.dev/projects/  301
+/tr/ https://rawafed-dio.pages.dev/projects/  301
+/ur  https://rawafed-dio.pages.dev/projects/  301
+/ur/ https://rawafed-dio.pages.dev/projects/  301
+
+# سايت ماب روافد بدل الصفحة
+/sitemap.xml  https://rawafed-dio.pages.dev/sitemap.xml  301
+
+# أي مسار تاني
+/*  https://rawafed-dio.pages.dev/projects/  301
