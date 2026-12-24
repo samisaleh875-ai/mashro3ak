@@ -1,10 +1,9 @@
 name: deploy-mashro3ak
 # أي push على main → نشر إنتاج على مشروع Cloudflare Pages: mashro3ak
 on:
-  push:
-    branches: [main]
+  # ٢٤ ديسمبر ٢٠٢٦ — قرار المالك: صفر نشر تلقائي على كلاودفلير.
+  # الورك فلو يدوي بس (workflow_dispatch). مفيش تشغيل على push.
   workflow_dispatch:
-
 permissions:
   contents: read
 
