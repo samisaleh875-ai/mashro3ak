@@ -59,6 +59,54 @@ jobs:
             if ! node --check "$f" >/dev/null 2>&1; then echo "::error::JS syntax error: $f"; node --check "$f" 2>&1 | head -3; fail=1; fi
           done < <(find out -name '*.js' -type f)
           exit $fail
+      - name: الصفحات القديمة بقت تحويلات في النشر بس (السورس زي ما هو)
+        run: |
+          set -euo pipefail
+          python3 - <<'PYEOF2'
+          import os
+          NEW = 'https://samisaleh875-ai.github.io'
+          M = {
+            'en/index.html': NEW + '/rawafed/projects/en/',
+            'de/index.html': NEW + '/rawafed/projects/',
+            'es/index.html': NEW + '/rawafed/projects/',
+            'fr/index.html': NEW + '/rawafed/projects/',
+            'id/index.html': NEW + '/rawafed/projects/',
+            'ru/index.html': NEW + '/rawafed/projects/',
+            'tr/index.html': NEW + '/rawafed/projects/',
+            'ur/index.html': NEW + '/rawafed/projects/',
+            'contact.html': NEW + '/rawafed/contact/',
+            'contact/index.html': NEW + '/rawafed/contact/',
+            'privacy.html': NEW + '/rawafed/privacy/',
+            'privacy/index.html': NEW + '/rawafed/privacy/',
+            'terms.html': NEW + '/rawafed/terms/',
+            'terms/index.html': NEW + '/rawafed/terms/',
+          }
+          TPL = (
+            '<!doctype html>\n'
+            '<html lang="ar" dir="rtl">\n'
+            '<head>\n'
+            '<meta charset="utf-8">\n'
+            '<meta name="viewport" content="width=device-width,initial-scale=1">\n'
+            '<title>الصفحة اتنقلت لمكانها الجديد</title>\n'
+            '<link rel="canonical" href="__T__">\n'
+            '<meta name="robots" content="noindex,follow">\n'
+            '<meta http-equiv="refresh" content="0;url=__T__">\n'
+            '<script>location.replace(\'__T__\'+location.search+location.hash);</script>\n'
+            '<style>html,body{margin:0;height:100%;background:#061225;color:#f3e3bb;font-family:"Segoe UI",Tahoma,system-ui,sans-serif}.w{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:14px}p{font-size:18px;line-height:1.9;margin:0}a{color:#e6c980;font-size:20px;font-weight:700;text-decoration:none;border:1px solid #c9a24e;border-radius:14px;padding:14px 26px}</style>\n'
+            '</head>\n'
+            '<body><div class="w"><p>الصفحة دي اتنقلت لمكانها الجديد.</p><a href="__T__">افتح الصفحة</a></div></body>\n'
+            '</html>\n'
+          )
+          n = 0
+          for rel, target in M.items():
+              p = os.path.join('out', rel)
+              if not os.path.exists(p):
+                  continue
+              os.makedirs(os.path.dirname(p) or '.', exist_ok=True)
+              open(p, 'w', encoding='utf-8').write(TPL.replace('__T__', target))
+              n += 1
+          print('redirect stubs written:', n)
+          PYEOF2
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
