@@ -1,6 +1,6 @@
 # مشروعك
 
-**الموقع الحيّ:** https://mashro3ak.pages.dev
+**الموقع الحيّ:** https://samisaleh875-ai.github.io/mashro3ak
 **الاستضافة:** Cloudflare Pages — اسم المشروع `mashro3ak`
 **المستودع ده هو المصدر:** أي تعديل على الموقع يبدأ من هنا، والنشر من هنا. مفيش تعديل مباشر على Cloudflare بعد كده.
 
@@ -12,7 +12,7 @@ npx wrangler pages deploy . --project-name mashro3ak --branch main
 ```
 
 محتاج توكن Cloudflare بصلاحية **Cloudflare Pages: Edit**. التوكن في خزنة سامي، ومش موجود في المستودع.
-اللينك `https://mashro3ak.pages.dev` بيفضل زي ما هو لأنه مربوط باسم المشروع، مش بالنشرة.
+اللينك `https://samisaleh875-ai.github.io/mashro3ak` بيفضل زي ما هو لأنه مربوط باسم المشروع، مش بالنشرة.
 
 **مفيش نشر تلقائي مع كل push.** النشر قرار بيتاخد بالأمر اللي فوق.
 

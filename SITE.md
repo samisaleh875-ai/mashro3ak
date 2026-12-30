@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | الموقع | مشروعك |
-| الرابط الحيّ | https://mashro3ak.pages.dev |
+| الرابط الحيّ | https://samisaleh875-ai.github.io/mashro3ak |
 | مشروع Cloudflare | `mashro3ak` |
 | الريبو | https://github.com/samisaleh875-ai/mashro3ak |
 | آخر نشرة | dfe191e6 |

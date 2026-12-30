@@ -27,7 +27,7 @@
 | البند | القيمة |
 |---|---|
 | مشروع Cloudflare Pages | **`mashro3ak`** |
-| الدومين | `mashro3ak.pages.dev` |
+| الدومين | `samisaleh875-ai.github.io/mashro3ak` |
 | الفرع | `main` |
 | المسار | الجذر |
 | اللي بينشر | النشر المباشر (البوابة) — المستودع ده مرآة |
